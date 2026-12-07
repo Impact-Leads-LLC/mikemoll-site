@@ -3,15 +3,57 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/p/:code", "destination": "/partner" },
-    { "source": "/research/call/:token", "destination": "/research-call" }
+    {
+      "source": "/feed/:file",
+      "has": [
+        {
+          "type": "host",
+          "value": "podcast.mikemoll.co"
+        }
+      ],
+      "destination": "https://rwycwbyfigxgvykuutwr.supabase.co/functions/v1/podcast-feed/:file"
+    },
+    {
+      "source": "/api/site/podcast",
+      "has": [
+        {
+          "type": "host",
+          "value": "podcast.mikemoll.co"
+        }
+      ],
+      "destination": "https://rwycwbyfigxgvykuutwr.supabase.co/functions/v1/podcast-feed/site"
+    },
+    {
+      "source": "/p/:code",
+      "destination": "/partner"
+    },
+    {
+      "source": "/research/call/:token",
+      "destination": "/research-call"
+    }
   ],
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "mikemoll.co" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "mikemoll.co"
+        }
+      ],
       "destination": "https://www.mikemoll.co/:path*",
       "permanent": true
+    },
+    {
+      "source": "/:path((?!feed/|api/site/podcast).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "podcast.mikemoll.co"
+        }
+      ],
+      "destination": "https://www.mikemoll.co/:path",
+      "permanent": false
     },
     {
       "source": "/my-story",
