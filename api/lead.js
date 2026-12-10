@@ -118,13 +118,12 @@ async function sendToCrm(formId, body, { email, firstName, phone, clientIp, user
   if (!response.ok) {
     throw new Error(`crm ${response.status}: ${(await response.text()).slice(0, 300)}`);
   }
-  try {
-    const data = await response.json();
-    const eventId = data && data.result && data.result.eventId;
-    return typeof eventId === 'string' && UUID.test(eventId) ? eventId : null;
-  } catch {
-    return null;
-  }
+  // HTTP200 alone cannot establish persistence. The CRM's documented
+  // success envelope is {ok:true,result:{...}}. Refuse an ambiguous body.
+  const data = await response.json().catch(() => null);
+  if (!data || data.ok !== true) throw new Error('crm acknowledgement invalid');
+  const eventId = data.result && data.result.eventId;
+  return typeof eventId === 'string' && UUID.test(eventId) ? eventId : null;
 }
 
 export function createHandler(defaultFormId) {

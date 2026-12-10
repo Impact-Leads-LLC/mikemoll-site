@@ -120,7 +120,10 @@
         if (!res.ok) throw new Error('bad status ' + res.status);
         var result = null;
         try { result = await res.json(); } catch (e) {}
-        if (!(result && result.stored === false)) {
+        if (!result || result.ok !== true || typeof result.stored !== 'boolean') {
+          throw new Error('Invalid registration acknowledgement');
+        }
+        if (result.stored === true) {
           var eventId = result && typeof result.eventId === 'string' && UUID.test(result.eventId) ? result.eventId : '';
           pushEvent('generate_lead', data.formId, eventId, await hashing);
         }
