@@ -37,7 +37,7 @@ const FORM_IDS = new Set([
 const ANSWER_KEY = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
 const NOT_AN_ANSWER = new Set([
   'formid', 'email', 'name', 'first_name', 'phone', 'website_url', 'renderedat',
-  'visitorid', 'utm',
+  'visitorid', 'utm', 'operationkey',
 ]);
 
 function answersFrom(body) {
@@ -79,21 +79,9 @@ function e164(phone) {
   return /^\+[0-9]{8,15}$/.test(digits) ? digits : null;
 }
 
-// The CRM is now the only destination, so unlike before, a failure here is the
-// lead being lost. It is reported rather than swallowed: the visitor sees the
-// form fail and can try again, which is recoverable. A cheerful success page
-// over a dropped registration is not.
-//
-// Returns the CRM's id for the event it recorded, or null. The browser hands
-// that id to Tag Manager with the lead, so the conversion the page reports and
-// anything the CRM reports about the same lead can be matched up. It is a
-// nice-to-have: a missing or malformed id, or an unreadable answer, never
-// costs the lead.
-//
-// The visitor's address and browser (user agent) also travel in the body: the
-// CRM sends the lead on to Meta's Conversions API, which needs both for a
-// website event. The address is in the header too, but Vercel can rewrite
-// forwarded headers between two functions, so the CRM reads the body's copy.
+// Persistence is confirmed only by the documented typed submission receipt.
+// Network failures or malformed acknowledgements are UNKNOWN, not proof of a
+// rejected write. No upstream response text or submitted values are logged.
 async function sendToCrm(formId, body, { email, firstName, phone, clientIp, userAgent }) {
   const response = await fetch(`${CRM_URL}/api/forms/${encodeURIComponent(formId)}`, {
     method: 'POST',
@@ -103,6 +91,7 @@ async function sendToCrm(formId, body, { email, firstName, phone, clientIp, user
       ...(clientIp ? { 'X-Forwarded-For': clientIp } : {}),
     },
     body: JSON.stringify({
+      ...(body.operationKey ? { operationKey: body.operationKey } : {}),
       name: firstName || email.split('@')[0],
       email,
       phone: e164(phone),
@@ -116,18 +105,22 @@ async function sendToCrm(formId, body, { email, firstName, phone, clientIp, user
     signal: AbortSignal.timeout(8000),
   });
   if (!response.ok) {
-    throw new Error(`crm ${response.status}: ${(await response.text()).slice(0, 300)}`);
+    throw new Error('crm response unconfirmed');
   }
   // HTTP200 alone cannot establish persistence. The CRM's documented
   // success envelope is {ok:true,result:{...}}. Refuse an ambiguous body.
   const data = await response.json().catch(() => null);
-  if (!data || data.ok !== true) throw new Error('crm acknowledgement invalid');
-  const eventId = data.result && data.result.eventId;
-  return typeof eventId === 'string' && UUID.test(eventId) ? eventId : null;
+  if (!data || Array.isArray(data) || data.ok !== true || !data.result || Array.isArray(data.result) || typeof data.result !== 'object') throw new Error('crm acknowledgement invalid');
+  if (body.operationKey && data.result.operationKey !== body.operationKey) throw new Error('crm operation mismatch');
+  const eventId = data.result.eventId;
+  if (typeof eventId !== 'string' || !UUID.test(eventId)) throw new Error('crm receipt invalid');
+  return eventId;
 }
 
 export function createHandler(defaultFormId) {
   return async function handler(req, res) {
+    res.setHeader('Cache-Control', 'no-store');
+    if (req.method === 'OPTIONS') return res.status(200).json({protocol:'form-operation-v1',operationKeys:process.env.CRM_OPERATION_KEYS==='true'});
     if (req.method !== 'POST') {
       res.setHeader('Allow', 'POST');
       return res.status(405).json({ ok: false, error: 'Method not allowed' });
@@ -138,6 +131,9 @@ export function createHandler(defaultFormId) {
       try { body = JSON.parse(body); } catch { body = {}; }
     }
     body = body || {};
+
+    if (body.operationKey !== undefined && (typeof body.operationKey !== 'string' || !UUID.test(body.operationKey))) return res.status(400).json({ok:false,error:'Invalid operation key'});
+    if (body.operationKey !== undefined && process.env.CRM_OPERATION_KEYS !== 'true') return res.status(409).json({ok:false,error:'Operation keys are not enabled'});
 
     const formId = String(body.formId || defaultFormId || '').trim();
     if (!FORM_IDS.has(formId)) {
@@ -178,10 +174,10 @@ export function createHandler(defaultFormId) {
         clientIp: forwarded || String(req.headers['x-real-ip'] || '').trim(),
         userAgent: String(req.headers['user-agent'] || '').trim().slice(0, 512),
       });
-      return res.status(200).json({ ok: true, stored: true, ...(eventId ? { eventId } : {}) });
+      return res.status(200).json({ ok: true, stored: true, eventId, ...(body.operationKey ? {operationKey:body.operationKey} : {}) });
     } catch (err) {
-      console.error('lead handler error', formId, err);
-      return res.status(502).json({ ok: false, error: 'Registration service error' });
+      console.error('lead confirmation unavailable', formId);
+      return res.status(502).json({ ok: false, state: 'unknown', error: 'Registration confirmation unavailable' });
     }
   };
 }

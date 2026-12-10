@@ -112,20 +112,30 @@
       // answer comes back.
       var hashing = hashedUserData(data);
       try {
+        var operations = await import('/lead-operations.js');
+        var semantic = Object.assign({}, data); delete semantic.renderedAt; delete semantic.website_url; delete semantic.visitorId;
+        var operation = await operations.prepare('/api/lead', data.formId, semantic);
+        if (operation) data.operationKey = operation.key;
+        var result;
+        {
         var res = await fetch('/api/lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         });
         if (!res.ok) throw new Error('bad status ' + res.status);
-        var result = null;
+        result = null;
         try { result = await res.json(); } catch (e) {}
+        }
         if (!result || result.ok !== true || typeof result.stored !== 'boolean') {
           throw new Error('Invalid registration acknowledgement');
         }
+        if (operation && result.stored === true && result.operationKey !== operation.key) throw new Error("Registration operation mismatch");
         if (result.stored === true) {
+          if (typeof result.eventId !== 'string' || !UUID.test(result.eventId)) throw new Error('Invalid registration receipt');
           var eventId = result && typeof result.eventId === 'string' && UUID.test(result.eventId) ? result.eventId : '';
-          pushEvent('generate_lead', data.formId, eventId, await hashing);
+          var newlyConfirmed = await operations.confirm(operation, eventId);
+          if (!operation || newlyConfirmed === true) pushEvent('generate_lead', data.formId, eventId, await hashing);
         }
         var next = new CustomEvent('lead:success', {
           bubbles: true,
@@ -149,7 +159,7 @@
       } catch (err) {
         pushEvent('lead_form_error', data.formId);
         if (btn) { btn.disabled = false; btn.textContent = orig; }
-        alert('Something went wrong. Please try again.');
+        alert('We could not confirm this registration. It may have been received. Please contact us before submitting again.');
       }
     });
   }
