@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Social Media Hub for Fractional Experts | Mike Moll</title>
+<meta name="description" content="A personalized install of an AI social media hub in your own Claude account. You record long-form content, and the hub edits it, chops it into reels, posts and carousels, and schedules it all. $1,975 one time.">
+<!-- Unlisted on purpose (page-pipeline queue 227, job: sales): Mike shares this link with prospects. No Google Tag Manager or analytics on this page by Mike's call (2026-12-10). Not in sitemap.xml or llms.txt. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.mikemoll.co/ai-social-media-hub">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, short. A brochure for busy senior people.
+   IDEA: product packaging. One recording goes in, a box of finished pieces comes out.
+   PICTURE: a long waveform that fans out into reel, carousel and post tiles on a week strip.
+   COLOUR and TYPE: white, ink, and one full-bleed brand-blue band. Libre Franklin 800 + Poppins.
+   LAYOUT: hero and picture, a short week line, the blue "walk away with" band, install, price, ask. */
+:root{--ink:#0c1a24;--text:#3a4651;--muted:#66727d;--line:#e4e9ee;--blue:#38b6ff;--deep:#0874b8;--pale:#e9f6ff;
+  --head:'Libre Franklin','Helvetica Neue',Arial,sans-serif;--body:'Poppins','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:16px/1.55 var(--body);color:var(--text);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);color:var(--ink);letter-spacing:-.025em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,18px)}
+
+.top{display:flex;justify-content:space-between;align-items:baseline;padding-top:26px}
+.wordmark{font-family:var(--head);font-weight:800;font-size:21px;letter-spacing:-.03em;color:var(--ink)}
+.wordmark i{font-style:normal;color:var(--blue)}
+.for{font-size:13px;color:var(--muted)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;padding:40px 0 34px}
+.hero h1 .k{display:block;color:var(--deep)}
+.hero .sub{font-family:var(--head);font-weight:700;font-size:clamp(19px,2vw,22px);line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin-top:18px;max-width:480px}
+.hero .sub + p{margin-top:10px}
+.hero p.built{font-size:14px;color:var(--muted);margin-top:6px}
+.line{border-top:1px solid var(--line);padding:30px 0 32px}
+.line p{font-family:var(--head);font-weight:800;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.03em;color:var(--ink);max-width:820px;text-wrap:balance}
+.line p span{color:var(--deep)}
+.hero h1{font-size:clamp(36px,4.8vw,54px);font-weight:800;line-height:1.04;text-wrap:balance}
+.hero p{font-size:17px;margin-top:16px;max-width:440px}
+.tags{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:var(--ink);font-weight:500}
+.tags span{display:flex;align-items:center;gap:8px}
+.tags span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
+
+/* the picture */
+.flow{background:#f1f5f8 radial-gradient(rgba(12,26,36,.09) 1px,transparent 1.2px) 0 0/12px 12px;border:1px solid var(--line);border-radius:10px;padding:22px 22px 20px}
+.rec{background:#fff;border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.rec b{font-family:var(--head);font-weight:700;font-size:13px;color:var(--ink);white-space:nowrap}
+.wave{flex:1;height:30px;display:flex;align-items:center;gap:2px}
+.wave i{flex:1;background:var(--ink);border-radius:2px;opacity:.85}
+.rec small{font-size:12px;color:var(--muted);white-space:nowrap}
+.fan{height:34px;position:relative}
+.fan svg{position:absolute;inset:0;width:100%;height:100%}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.day{display:flex;flex-direction:column;gap:6px}
+.day > small{font-size:11px;font-weight:500;color:var(--deep);text-align:center}
+.tile{border-radius:6px;background:#fff;position:relative;overflow:hidden}
+.reel{aspect-ratio:9/14;background:var(--ink)}
+.reel::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-left:11px solid var(--blue);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.reel span{position:absolute;left:7px;right:7px;bottom:8px;height:4px;border-radius:2px;background:rgba(255,255,255,.5)}
+.car{aspect-ratio:1;background:var(--blue);box-shadow:4px 4px 0 #9ad8fb,8px 8px 0 #c8eafd;margin:0 8px 8px 0}
+.car span{position:absolute;left:8px;right:12px;top:10px;height:6px;border-radius:3px;background:var(--ink);box-shadow:0 11px 0 var(--ink),0 22px 0 rgba(12,26,36,.35)}
+.post{aspect-ratio:1;padding:9px 8px}
+.post span{display:block;height:4px;border-radius:2px;background:#c9d3db;margin-bottom:6px}
+.post span:first-child{background:var(--ink);width:70%}
+.post span:nth-child(4){width:55%}
+.flow-note{font-size:12px;color:var(--muted);margin-top:14px}
+.flow-note b{color:var(--ink);font-weight:500}
+
+.weekline{border-top:1px solid var(--line);padding:26px 0 34px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:30px}
+.weekline h2{font-size:22px;font-weight:800;line-height:1.15}
+.weekline p{font-size:17px;color:var(--ink);max-width:640px}
+
+/* the highlight */
+.box{position:relative;color:#fff;background:
+  radial-gradient(1100px 420px at 85% -10%,rgba(56,182,255,.55),transparent 60%),
+  radial-gradient(800px 380px at 0% 110%,rgba(4,19,29,.55),transparent 60%),
+  linear-gradient(160deg,#0a6fae 0%,#085a8f 55%,#06446d 100%)}
+.box::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.2px);background-size:14px 14px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
+.box .wrap{position:relative}
+.box h2{color:#fff}
+.box .wrap{padding-top:46px;padding-bottom:50px}
+.box h2{font-size:clamp(30px,3.8vw,42px);font-weight:800;line-height:1.05}
+.box > .wrap > p{font-size:17px;margin-top:10px;max-width:560px;color:#d6ecfa}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.item{background:#fff;border-radius:10px;padding:20px 20px 22px;position:relative;box-shadow:0 10px 30px -12px rgba(2,20,34,.55)}
+.item .n{font-family:var(--head);font-weight:800;font-size:44px;line-height:1;color:#cfeeff;position:absolute;right:16px;top:12px}
+.item h3{font-size:19px;font-weight:800;line-height:1.15;position:relative;max-width:85%}
+.item p{font-size:14.5px;line-height:1.5;margin-top:8px;color:var(--text);position:relative}
+
+.install{padding:40px 0 8px}
+.install h2,.price h2{font-size:22px;font-weight:800}
+.pkg{font-size:15px;margin-top:4px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:16px}
+.step{padding:0 24px}
+.step:first-child{padding-left:0}
+.step + .step{border-left:1px solid var(--line)}
+.step small{display:block;font-family:var(--head);font-weight:700;font-size:13px;color:var(--deep)}
+.step h3{font-size:17px;font-weight:800;margin-top:2px}
+.step p{font-size:14.5px;margin-top:6px}
+
+.price{margin-top:38px;padding:30px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.big{font-family:var(--head);font-weight:800;font-size:56px;line-height:1;letter-spacing:-.035em;color:var(--ink);margin-top:10px}
+.big small{font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:8px}
+.price .left p{font-size:15px;margin-top:10px;max-width:360px}
+.runs h3{font-size:15px;font-weight:700}
+.runs p{font-size:13.5px;color:var(--muted);margin-top:2px}
+.cost{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+.cost:first-of-type{margin-top:10px;border-top:1px solid var(--line)}
+.cost b{font-family:var(--head);font-weight:700;white-space:nowrap;flex:none}
+
+.ask{background:var(--ink);color:#c0ccd6}
+.ask .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;padding-top:34px;padding-bottom:34px}
+.ask .who{display:flex;align-items:center;gap:18px}
+.ask img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 25%;flex:none}
+.ask h2{color:#fff;font-size:26px;font-weight:800;line-height:1.1}
+.ask p{font-size:15px;margin-top:5px}
+.act{display:flex;flex-direction:column;align-items:center;gap:7px;flex:none}
+.btn{display:inline-block;background:var(--blue);color:var(--ink);font-family:var(--head);font-weight:700;font-size:16px;padding:15px 24px;border-radius:7px;text-decoration:none;white-space:nowrap}
+.act span{font-size:13px;color:#9fb0bd}
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.12)}
+footer .wrap{padding-top:14px;padding-bottom:18px;font-size:12px;color:#9fb0bd}
+footer b{color:#fff;font-weight:500}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:28px}
+  .weekline{grid-template-columns:1fr;gap:10px}
+  .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .price{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:600px){
+  .items,.steps{grid-template-columns:1fr}
+  .step,.step:first-child{padding:14px 0}
+  .step + .step{border-left:0;border-top:1px solid var(--line)}
+  .ask .wrap{flex-direction:column;align-items:flex-start}
+  .act{align-items:flex-start}
+  .rec small{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="wordmark">Mike<i>.</i>Moll</span><span class="for">mikemoll.co</span></header>
+
+  <section class="hero">
+    <div>
+      <h1>AI Social Media Hub <span class="k">for Fractional Experts</span></h1>
+      <p class="sub">You record long-form content. Your hub edits the full video, chops it into reels, posts and carousels, and schedules it all for you.</p>
+      <div class="tags"><span>Personalized install</span><span>Runs in your Claude account</span><span>$1,975 one time</span></div>
+    </div>
+    <div class="flow" role="img" aria-label="One recording becomes a week of reels, carousels and posts">
+      <div class="rec"><b>Your recording</b><div class="wave" id="wave"></div><small>45 min</small></div>
+      <div class="fan"><svg viewBox="0 0 500 34" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#0874b8" stroke-width="1.5" stroke-dasharray="3 4"><path d="M250 0 C250 18 50 16 50 34"/><path d="M250 0 C250 18 150 16 150 34"/><path d="M250 0 L250 34"/><path d="M250 0 C250 18 350 16 350 34"/><path d="M250 0 C250 18 450 16 450 34"/></g></svg></div>
+      <div class="week">
+        <div class="day"><small>Mon</small><div class="tile reel"><span></span></div></div>
+        <div class="day"><small>Tue</small><div class="tile car"><span></span></div><div class="tile post"><span></span><span></span><span></span><span></span></div></div>
+        <div class="day"><small>Wed</small><div class="tile reel"><span></span></div></div>
+        <div class="day"><small>Thu</small><div class="tile post"><span></span><span></span><span></span><span></span></div><div class="tile car"><span></span></div></div>
+        <div class="day"><small>Fri</small><div class="tile reel"><span></span></div></div>
+      </div>
+      <p class="flow-note"><b>One recording becomes reels, carousels and posts,</b> and each one waits for your OK.</p>
+    </div>
+  </section>
+
+  <section class="line"><p>Canva and CapCut in one app that edits to your taste. <span>Just say what you want.</span></p></section>
+
+  <section class="weekline">
+    <h2>Your part each week</h2>
+    <p>You record a podcast interview, a talk or a short video. The hub does the editing and the writing and puts each piece on your posting calendar. You open it once a week to approve or drop each piece, and what you approve goes out on schedule.</p>
+  </section>
+</div>
+
+<section class="box">
+  <div class="wrap">
+    <h2>What you walk away with</h2>
+    <p>Everything below is set up for your brand and stays in accounts you own.</p>
+    <div class="items">
+      <div class="item"><span class="n" aria-hidden="true">1</span><h3>Your own social media hub</h3><p>A Claude app that edits and builds all of your social media content for you. You own it and everything it makes.</p></div>
+      <div class="item"><span class="n" aria-hidden="true">2</span><h3>A second brain for your brand</h3><p>A private database of your offers, clients, key facts and past posts. The hub reads it every time it drafts.</p></div>
+      <div class="item"><span class="n" aria-hidden="true">3</span><h3>Short-form content from your long-form</h3><p>We take each long video and turn it into reels, text posts, image posts and carousels built on what you said in it.</p></div>
+      <div class="item"><span class="n" aria-hidden="true">4</span><h3>Automatic slotting on your calendar</h3><p>You tell it which days you want reels, posts and carousels, and it slots each new piece into the next open day.</p></div>
+      <div class="item"><span class="n" aria-hidden="true">5</span><h3>A built-in post scheduler</h3><p>Publish or schedule to every channel you post on, straight from the app.</p></div>
+      <div class="item"><span class="n" aria-hidden="true">6</span><h3>Easy to edit and upgrade</h3><p>The app is simple to change, so it can grow with your content needs, from new post types to new writing rules.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="install">
+    <h2>How the install runs</h2>
+    <p class="pkg">You get my skills, coaches, designs and AI content tools as one package, customized for your brand.</p>
+    <div class="steps">
+      <div class="step"><small>Before we meet</small><h3>I build your second brain</h3><p>You send your brand documents and social links, and I load them in.</p></div>
+      <div class="step"><small>Live session, about half a day</small><h3>We set it up together</h3><p>We install the hub, connect your scheduler, set your calendar and make your first posts.</p></div>
+      <div class="step"><small>Hand-off</small><h3>You run it</h3><p>I fine-tune what we built and hand it over to you.</p></div>
+    </div>
+  </section>
+
+  <section class="price">
+    <div class="left">
+      <h2>The install</h2>
+      <div class="big">$1,975<small>one time</small></div>
+      <p>Covers the second brain build, the live session and the hand-off.</p>
+    </div>
+    <div class="runs">
+      <h3>Running costs</h3>
+      <p>Paid straight to each tool, in your name.</p>
+      <div class="cost"><span>Second brain</span><b>$0 to $25/mo</b></div>
+      <div class="cost"><span>Scheduler, such as Metricool</span><b>About $60/mo</b></div>
+      <div class="cost"><span>Claude plan, $100 if you make a lot of content</span><b>$20 to $100/mo</b></div>
+      <div class="cost"><span><b>Total</b></span><b>$80 to $185/mo</b></div>
+    </div>
+  </section>
+</div>
+
+<section class="ask">
+  <div class="wrap">
+    <div class="who"><img src="/media/ai-social-media-hub/mike-moll-headshot.jpg" alt="Mike Moll" width="72" height="72"><div><h2>Questions about the install?</h2><p>Email me with anything you want to know about the hub, the install or the running costs.</p></div></div>
+    <div class="act"><a class="btn" href="mailto:mike@mikemoll.co?subject=AI%20Social%20Media%20Hub">Email Mike</a><span>mike@mikemoll.co</span></div>
+  </div>
+</section>
+<footer><div class="wrap"><b>mikemoll.co</b> · Helping service founders get on podcasts and generate revenue</div></footer>
+
+<script>
+{
+  const w=document.getElementById('wave');
+  const h=[30,55,40,80,62,95,48,70,35,88,60,42,75,52,90,38,66,84,45,58,72,33,86,50,64,40,78,56,92,44,68,36,82,54,74,30,60,88,46,70];
+  w.innerHTML=h.map(v=>'<i style="height:'+v+'%"></i>').join('');
+}
+</script>
+</body>
+</html>
