@@ -5,13 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="business-profile-verification" content="Uu1s3YA9k-FyIPrrkB4e1RF2A4R3TSRZxkbot7je25I">
-<title>Mike Moll | Podcast Guesting for Service Founders</title>
-<meta name="description" content="I get service founders booked on podcasts their buyers listen to, then turn hosts and listeners into clients. I've been a guest on 70+ shows and hosted 120+.">
+<title>Podcast Guesting for Fractional Experts | Mike Moll</title>
+<meta name="description" content="Podcast guesting for fractional experts: I get you booked on the podcasts your buyers listen to and turn hosts and listeners into clients. I also build AI systems.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://www.mikemoll.co/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mike Moll">
-<meta property="og:title" content="Mike Moll | Podcast Guesting for Service Founders">
+<meta property="og:title" content="Podcast Guesting for Fractional Experts | Mike Moll">
 <meta property="og:description" content="I traced $386,000 to my podcast guest spots. Most of it came from hosts who hired me or sent me clients.">
 <meta property="og:url" content="https://www.mikemoll.co/">
 <meta property="og:image" content="https://www.mikemoll.co/media/home/hero.jpg">
@@ -20,8 +20,8 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://www.mikemoll.co/#organization","name":"Mike Moll","url":"https://www.mikemoll.co/","founder":{"@id":"https://www.mikemoll.co/#mike"},"sameAs":["https://www.instagram.com/themikemoll/","https://www.youtube.com/@mikemollco","https://www.linkedin.com/in/themikemoll/"]},
 {"@type":"WebSite","@id":"https://www.mikemoll.co/#website","url":"https://www.mikemoll.co/","name":"Mike Moll","publisher":{"@id":"https://www.mikemoll.co/#organization"}},
-{"@type":"Person","@id":"https://www.mikemoll.co/#mike","name":"Mike Moll","url":"https://www.mikemoll.co/","image":"https://www.mikemoll.co/media/home/hero.jpg","jobTitle":"Podcast guesting and offer coach for service founders","description":"Mike Moll gets service founders booked on the podcasts their buyers listen to and turns the hosts and listeners into clients. He has been a guest on 70+ podcasts, hosted 120+ episodes and traced $386,000 in revenue to his own guest spots.","knowsAbout":["Podcast guesting","Getting booked on podcasts","Podcast pitching","Turning podcast interviews into clients","Offer design","Sales"],"worksFor":{"@id":"https://www.mikemoll.co/#organization"},"sameAs":["https://www.linkedin.com/in/themikemoll/","https://www.instagram.com/themikemoll/","https://www.youtube.com/@mikemollco","https://www.facebook.com/mikemoll6","https://www.threads.com/@themikemoll"]},
-{"@type":"ProfessionalService","@id":"https://www.mikemoll.co/#service","name":"Mike Moll Coaching","description":"Podcast guesting coaching that gets service founders booked on podcasts and turns hosts and listeners into clients, plus offer and sales consulting.","provider":{"@id":"https://www.mikemoll.co/#mike"},"areaServed":"Worldwide","url":"https://www.mikemoll.co/","sameAs":["https://www.linkedin.com/in/themikemoll/","https://www.youtube.com/@mikemollco"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Ways to work with Mike","itemListElement":[{"@type":"Offer","itemOffered":{"@id":"https://www.mikemoll.co/podcast-guesting#service"}},{"@type":"Offer","itemOffered":{"@id":"https://www.mikemoll.co/consulting#service"}}]}}
+{"@type":"Person","@id":"https://www.mikemoll.co/#mike","name":"Mike Moll","url":"https://www.mikemoll.co/","image":"https://www.mikemoll.co/media/home/hero.jpg","jobTitle":"Podcast Guesting Expert","description":"Mike Moll gets fractional experts booked on the podcasts their buyers listen to and turns the hosts and listeners into clients. He has been a guest on 70+ podcasts, hosted 120+ episodes and traced $386,000 in revenue to his own guest spots.","knowsAbout":["Podcast guesting","Getting booked on podcasts","Podcast pitching","Turning podcast interviews into clients","AI systems","Offer design","Sales"],"worksFor":{"@id":"https://www.mikemoll.co/#organization"},"sameAs":["https://www.linkedin.com/in/themikemoll/","https://www.instagram.com/themikemoll/","https://www.youtube.com/@mikemollco","https://www.facebook.com/mikemoll6","https://www.threads.com/@themikemoll"]},
+{"@type":"ProfessionalService","@id":"https://www.mikemoll.co/#service","name":"Mike Moll Coaching","description":"Podcast guesting that gets fractional experts booked on podcasts and turns hosts and listeners into clients, plus AI systems built for fractional experts.","provider":{"@id":"https://www.mikemoll.co/#mike"},"areaServed":"Worldwide","url":"https://www.mikemoll.co/","sameAs":["https://www.linkedin.com/in/themikemoll/","https://www.youtube.com/@mikemollco"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Ways to work with Mike","itemListElement":[{"@type":"Offer","itemOffered":{"@id":"https://www.mikemoll.co/podcast-guesting#service"}}]}}
 ]}
 </script>
 <!-- chrome:head -->
@@ -34,7 +34,9 @@
 <style>
 /* home: page-only rules. Everything shared lives in /assets/site-v2.css. */
 /* the hero wrapper and the strip's proof figures (.figs) are site-v2's (9c) */
-/* two doors: the two offers as peer cards, rows aligned */
+/* two doors: podcast guesting and AI systems, rows aligned. The AI card has no button yet: no public AI systems page. */
+.offer-note{margin-top:var(--s7);color:var(--text)}
+.offer-note .tlink{margin-left:6px}
 .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;margin-top:var(--s10)}
 .door{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:var(--s4);min-width:0;padding:40px;
   background:#ffffff;border:1px solid var(--line);border-radius:var(--r)}
@@ -82,9 +84,8 @@
 <!-- chrome:header site -->
 <header class="site-nav">
   <div class="wrap">
-    <a class="logo" href="/">Mike<span>.</span>Moll<small>Sales + Offer Coach</small></a>
+    <a class="logo" href="/">Mike<span>.</span>Moll<small>Podcast Guesting Expert</small></a>
     <nav class="links" id="site-menu" aria-label="Main">
-      <a href="/consulting">Consulting</a>
       <a href="/podcast-guesting">Podcast guesting</a>
       <a href="/client-results">Results</a>
       <a href="/media">Media</a>
@@ -130,57 +131,56 @@
     <div class="hero-photo" style="--hero-img:url('/media/home/hero.jpg')">
       <img class="ph" src="/media/home/hero.jpg" alt="" aria-hidden="true" fetchpriority="high" width="1350" height="900">
       <div class="in">
-        <h1>I make you and your offer more sellable.</h1>
-        <p>I sharpen your offer so it sells for more, and get you on podcasts so the right buyers find you.</p>
+        <span class="eyebrow">Podcast guesting for fractional experts</span>
+        <h1>Get on podcasts. Add <em>$100K</em> in revenue.</h1>
+        <p>I get fractional experts on the podcasts their buyers listen to, with the offer review and interview coaching to turn those appearances into business.</p>
         <div class="btns">
-          <a class="btn" href="#work">Work with me</a>
-          <a class="act" href="#free-resources">Explore free resources</a>
+          <a class="btn" href="/book/podcast-guesting-strategy">Book your free assessment</a>
+          <a class="act" href="/podcast-guesting">See the program</a>
         </div>
       </div>
     </div>
     <div class="strip">
       <ul class="figs">
-        <li><b>$2.5M+</b><span>Added for clients</span></li>
-        <li><b>2-4&times;</b><span>Clients' rates raised</span></li>
-        <li><b>$386K</b><span>From podcast guesting</span></li>
+        <li><b>70+</b><span>Shows as a guest</span></li>
+        <li><b>120+</b><span>Episodes hosted on my own show</span></li>
+        <li><b>$386K</b><span>Revenue traced to my podcast appearances</span></li>
       </ul>
     </div>
   </div>
 
-  <!-- TWO DOORS: the two offers, as peers -->
+  <!-- WORK: podcast guesting first, AI systems second, offer and sales as a note -->
   <section id="work" class="section">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Two ways to work with me</h2>
-        <p>I can work with you on one or both of these, depending on your needs.</p>
+        <h2>How I work with fractional experts</h2>
+        <p>Podcast guesting is the main way I work with fractional experts. I also build AI systems.</p>
       </div>
       <div class="doors">
         <article class="door on-light">
-          <span class="label">Your Offer &middot; Consulting</span>
-          <h3>Make your offer more sellable</h3>
-          <p>We simplify your offer and fix your pricing and sales so you enjoy delivering, done through the Compression Method.</p>
+          <span class="label">Podcast Guesting &middot; The 90-day program</span>
+          <h3>Get on the podcasts your buyers listen to</h3>
+          <p>Over 90 days, we shape your offer, build your podcast package, and coach you on turning interviews into clients.</p>
           <ul class="dots">
-            <li>A simpler offer built around one clear outcome</li>
-            <li>Pricing set on the value you create</li>
-            <li>A sales process easy for you to deliver</li>
+            <li>The right offer: framed so listeners understand it and want it</li>
+            <li>Your total podcast package: a speaker sheet, a shortlist of shows, and pitches that get you booked</li>
+            <li>The coaching that turns interviews into revenue, from hosts and their listeners</li>
           </ul>
-          <a class="btn" href="/consulting">Explore consulting</a>
+          <a class="btn" href="/podcast-guesting">See the podcast guesting program</a>
         </article>
-        <article class="door on-light">
-          <span class="label">You &middot; Podcast Guesting</span>
-          <h3>Make yourself more sellable</h3>
-          <p>I get you booked on podcasts your buyers already trust, so the right people find you.</p>
+        <article class="door on-light" id="ai-systems">
+          <span class="label">Also &middot; AI Systems</span>
+          <h3>AI systems for fractional experts</h3>
+          <p>I build AI systems for fractional experts, set up around how you work.</p>
           <ul class="dots">
-            <li>Finding you the best shows for your offer</li>
-            <li>Pitches that get you booked</li>
-            <li>A guest appearance that turns into clients</li>
+            <li>An AI content machine that turns one recording into reels, posts and carousels, and schedules them</li>
+            <li>Help building a digital little black book for your relationships and introductions</li>
           </ul>
-          <a class="btn" href="/podcast-guesting">Get on podcasts</a>
         </article>
       </div>
+      <p class="offer-note">Looking for help with your offer and sales? I work on that with clients as part of what we already do together. <a href="/consulting" class="tlink">Offer and sales work</a></p>
     </div>
   </section>
-
   <!-- MEET MIKE -->
   <section id="mike" class="section band-soft">
     <div class="wrap">
@@ -208,12 +208,13 @@
     <div class="wrap">
       <div class="sec-head center">
         <h2>Client results</h2>
+        <p>How clients improved their businesses after working with me: revenue, rates, sales and podcast results.</p>
       </div>
       <!-- Testimonials are display-only. To link a review to its source later,
            wrap the .tcard in an <a href> keyed by data-review-id. -->
       <div class="tgrid">
-        <div class="tcard" data-review-id="jenni"><p class="result">Rates quadrupled</p><p class="q">&ldquo;My rates have quadrupled. Last month I did a $16K month without it feeling like a stretch.&rdquo;</p><div class="by"><img loading="lazy" decoding="async" src="/media/podcast-guesting/client-jenni.jpg" alt="Jenni" width="44" height="44"><div><b>Jenni</b><span>Chill Creative</span></div></div></div>
         <div class="tcard" data-review-id="mark"><p class="result">Sales up 30%</p><p class="q">&ldquo;A podcasting strategy that directly grew my client engagements and visibility.&rdquo;</p><div class="by"><img loading="lazy" decoding="async" src="/media/podcast-guesting/client-mark.jpg" alt="Mark" width="44" height="44"><div><b>Mark</b><span>Solopreneur</span></div></div></div>
+        <div class="tcard" data-review-id="jenni"><p class="result">Rates quadrupled</p><p class="q">&ldquo;My rates have quadrupled. Last month I did a $16K month without it feeling like a stretch.&rdquo;</p><div class="by"><img loading="lazy" decoding="async" src="/media/podcast-guesting/client-jenni.jpg" alt="Jenni" width="44" height="44"><div><b>Jenni</b><span>Chill Creative</span></div></div></div>
         <div class="tcard" data-review-id="sean"><p class="result"><span class="nw">$16K &rarr; $30K</span> a month, fewer hours</p><p class="q">&ldquo;I'm making a few multiples more than when I came to Mike, working the same hours if not less.&rdquo;</p><div class="by"><img loading="lazy" decoding="async" src="/media/podcast-guesting/client-sean.jpg" alt="Sean" width="44" height="44"><div><b>Sean</b><span>Keepers Digital</span></div></div></div>
         <div class="tcard" data-review-id="tyler"><p class="result">Retainer tripled, <span class="nw">$1,500 &rarr; $4,500</span></p><p class="q">&ldquo;Within ten minutes he distills a business-crushing problem into three solutions that would all work.&rdquo;</p><div class="by"><img loading="lazy" decoding="async" src="/media/podcast-guesting/client-tyler.jpg" alt="Tyler" width="44" height="44"><div><b>Tyler</b><span>Email Marketing Agency</span></div></div></div>
       </div>
@@ -256,12 +257,12 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="cols">
-      <div class="brand"><a class="logo" href="/">Mike<span>.</span>Moll<small>Sales + Offer Coach</small></a></div>
+      <div class="brand"><a class="logo" href="/">Mike<span>.</span>Moll<small>Podcast Guesting Expert</small></a></div>
       <nav aria-label="Work with me">
         <span class="label">Work with me</span>
         <ul>
-          <li><a href="/consulting">Consulting</a></li>
           <li><a href="/podcast-guesting">Podcast guesting</a></li>
+          <li><a href="/consulting">Offer and sales</a></li>
           <li><a href="/client-results">Client results</a></li>
         </ul>
       </nav>
