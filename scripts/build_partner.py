@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-NOTE = '    <p class="topnote" id="topnote">Podcast guesting for service founders</p>\n'
+NOTE = '    <p class="topnote" id="topnote">Podcast guesting for fractional experts</p>\n'
 SWAPS = [
     ('data-cta="podcast-guesting-book"', 'data-cta="partner-book"'),
     ('data-cta="podcast-guesting-sticky"', 'data-cta="partner-sticky"'),
@@ -44,7 +44,7 @@ def build():
     tail = between(src, '<div class="mbar"', "</script>")
     main = main.replace('<div class="wrap hero-wrap">\n', '<div class="wrap hero-wrap">\n' + NOTE, 1)
     # the note above the hero says it, so the eyebrow would repeat it
-    main = re.sub(r'\s*<span class="eyebrow">Podcast guesting for service founders</span>', "", main, count=1)
+    main = re.sub(r'\s*<span class="eyebrow">Podcast guesting for fractional experts</span>', "", main, count=1)
     main = re.sub(r'  <section id="workshop".*?</section>\n', "", main, count=1, flags=re.S)
     main = main.replace("</section>\n\n</main>", "</section>\n</main>")
     page = swap(page, "/* page rules: start */\n", "/* page rules: end */", style + "\n")
