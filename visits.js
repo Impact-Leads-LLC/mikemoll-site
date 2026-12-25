@@ -19,6 +19,8 @@
 // That part runs for every browser: what reaches Google Analytics is decided
 // by the tag container and its consent settings, not here.
 (function () {
+  // Production CRM/analytics collection is disabled on local and preview hosts.
+  if (!/^(?:www\.)?mikemoll\.co$/.test(window.location.hostname)) return;
   var COLLECTOR = 'https://coaching-crm-tau.vercel.app/api/visits';
   var KEY = 'crm_vid';
   var CAMPAIGN = 'crm_utm';
@@ -157,6 +159,16 @@
   // Booking links, and the links a page marks with data-cta, are the clicks
   // that say someone is about to buy or book. Generic link clicks are already
   // covered by GA4's own measurement.
+  // Ordinary analytics receives only the destination origin. Queries, private
+  // path segments, credentials and fragments never leave as link_url.
+  // Booking type/CTA dimensions already identify the action separately.
+  function analyticsLinkOrigin(value) {
+    try {
+      var url = new URL(value, window.location.href);
+      return /^(https?:)$/.test(url.protocol) ? url.origin : '';
+    } catch (e) { return ''; }
+  }
+
   function onClick(event) {
     try {
       if (event.type === 'auxclick' && event.button !== 1) return;
@@ -169,7 +181,9 @@
       // not sent on to analytics.
       target.searchParams.delete(KEY);
       target.searchParams.delete('crm_ref');
-      var common = { link_url: target.href, page_path: location.pathname };
+      var common = { page_path: location.pathname };
+      var linkOrigin = analyticsLinkOrigin(target.href);
+      if (linkOrigin) common.link_url = linkOrigin;
 
       if (isBooking(target)) {
         var slug = target.pathname.match(/^\/book\/([^/]+)/);
